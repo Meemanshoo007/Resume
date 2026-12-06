@@ -5,6 +5,8 @@ import 'package:resume_master5/values/colors.dart';
 import 'package:resume_master5/values/sizes.dart';
 
 class ProjectData {
+  static const double defaultScreenshotAspectRatio = 918 / 2047;
+
   final String projectCoverUrl;
   final String title;
   final String category;
@@ -12,15 +14,17 @@ class ProjectData {
   final double height;
   final double mobileWidth;
   final double mobileHeight;
+  final double aspectRatio;
 
   ProjectData({
     required this.projectCoverUrl,
     required this.title,
     required this.category,
-    required this.width,
+    this.width = 0.225,
     this.mobileHeight = 0.5,
     this.mobileWidth = 1.0,
     this.height = 0.4,
+    this.aspectRatio = defaultScreenshotAspectRatio,
   });
 }
 
@@ -112,11 +116,15 @@ class _ProjectItemState extends State<ProjectItem>
       onExit: (e) => _mouseEnter(false),
       child: Stack(
         children: [
-          Image.asset(
-            widget.imageUrl,
+          SizedBox(
             width: widget.width,
             height: widget.height,
-            fit: BoxFit.fill,
+            child: Image.asset(
+              widget.imageUrl,
+              width: widget.width,
+              height: widget.height,
+              fit: BoxFit.contain,
+            ),
           ),
           Positioned(
             bottom: 0,
@@ -199,27 +207,36 @@ class ProjectCover extends StatelessWidget {
             indicatorColor: indicatorColor,
           ),
           SpaceW16(),
-          Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                style: titleStyle ??
-                    textTheme.titleLarge?.copyWith(
-                      color: AppColors.white,
-                    ),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.only(right: Sizes.PADDING_16),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: titleStyle ??
+                        textTheme.titleLarge?.copyWith(
+                          color: AppColors.white,
+                        ),
+                  ),
+                  SpaceH8(),
+                  Text(
+                    subtitle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: subtitleStyle ??
+                        textTheme.titleSmall?.copyWith(
+                          color: AppColors.white,
+                          fontSize: Sizes.TEXT_SIZE_16,
+                        ),
+                  ),
+                ],
               ),
-              SpaceH8(),
-              Text(
-                subtitle,
-                style: subtitleStyle ??
-                    textTheme.titleSmall?.copyWith(
-                      color: AppColors.white,
-                      fontSize: Sizes.TEXT_SIZE_16,
-                    ),
-              ),
-            ],
+            ),
           )
         ],
       ),

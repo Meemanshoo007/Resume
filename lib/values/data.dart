@@ -192,7 +192,7 @@ class Data {
       trailingIcon: Icons.chevron_right,
     ),
     NimBusCardData(
-      title: "StringConst.PHOTOGRAPHER",
+      title: StringConst.PHOTOGRAPHER,
       subtitle: StringConst.PHOTOGRAPHER_DESC,
       leadingIcon: Icons.done,
       trailingIcon: Icons.chevron_right,
@@ -237,6 +237,7 @@ class Data {
       category: StringConst.BRANDING,
       projectCoverUrl: ImagePath.PORTFOLIO_3,
       width: 0.225,
+      aspectRatio: 1.0,
     ),
   ];
   static List<ProjectData> healtheekDoc = [

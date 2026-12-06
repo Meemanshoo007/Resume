@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:responsive_builder/responsive_builder.dart';
 import 'package:resume_master5/presentation/layout/adaptive.dart';
@@ -98,6 +100,8 @@ class _ProjectsSectionState extends State<ProjectsSection>
         refinedBreakpoints: const RefinedBreakpoints(),
         builder: (context, sizingInformation) {
           double screenWidth = sizingInformation.screenSize.width;
+          final _ProjectGridMetrics gridMetrics =
+              _getGridMetrics(contentAreaWidth, screenWidth);
           if (screenWidth < (const RefinedBreakpoints().tabletLarge)) {
             return Container(
               padding:
@@ -122,11 +126,18 @@ class _ProjectsSectionState extends State<ProjectsSection>
                       children: _buildProjectCategories(projectCategories),
                     ),
                     SpaceH40(),
-                    Wrap(
-                      runSpacing: assignHeight(context, 0.05),
-                      children: _buildProjects(
-                        selectedProject,
-                        isMobile: true,
+                    SizedBox(
+                      width: contentAreaWidth,
+                      child: Wrap(
+                        alignment: gridMetrics.columns == 1
+                            ? WrapAlignment.center
+                            : WrapAlignment.start,
+                        spacing: gridMetrics.spacing,
+                        runSpacing: gridMetrics.spacing,
+                        children: _buildProjects(
+                          selectedProject,
+                          cardWidth: gridMetrics.cardWidth,
+                        ),
                       ),
                     ),
                   ],
@@ -169,12 +180,20 @@ class _ProjectsSectionState extends State<ProjectsSection>
                     ),
                   ),
                   SpaceH40(),
-                  SizedBox(
-                    width: widthOfScreen(context),
-                    child: Wrap(
-                      spacing: assignWidth(context, 0.025),
-                      runSpacing: assignWidth(context, 0.025),
-                      children: _buildProjects(selectedProject),
+                  Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: getSidePadding(context),
+                    ),
+                    child: ContentArea(
+                      width: contentAreaWidth,
+                      child: Wrap(
+                        spacing: gridMetrics.spacing,
+                        runSpacing: gridMetrics.spacing,
+                        children: _buildProjects(
+                          selectedProject,
+                          cardWidth: gridMetrics.cardWidth,
+                        ),
+                      ),
                     ),
                   ),
                 ],
@@ -226,22 +245,60 @@ class _ProjectsSectionState extends State<ProjectsSection>
     return items;
   }
 
-  List<Widget> _buildProjects(List<ProjectData> data, {bool isMobile = false}) {
+  _ProjectGridMetrics _getGridMetrics(
+    double availableWidth,
+    double screenWidth,
+  ) {
+    const RefinedBreakpoints breakpoints = RefinedBreakpoints();
+    final int columns;
+    final double spacing;
+    final double maxCardWidth;
+
+    if (screenWidth < 500) {
+      columns = 1;
+      spacing = 16.0;
+      maxCardWidth = 300.0;
+    } else if (screenWidth < breakpoints.tabletLarge) {
+      columns = 2;
+      spacing = 20.0;
+      maxCardWidth = 300.0;
+    } else if (screenWidth < 1200) {
+      columns = 3;
+      spacing = 24.0;
+      maxCardWidth = 300.0;
+    } else {
+      columns = 4;
+      spacing = 24.0;
+      maxCardWidth = 310.0;
+    }
+
+    final double totalSpacing = spacing * (columns - 1);
+    final double rawCardWidth = (availableWidth - totalSpacing) / columns;
+    final double cardWidth = math.max(0.0, math.min(rawCardWidth, maxCardWidth));
+
+    return _ProjectGridMetrics(
+      columns: columns,
+      spacing: spacing,
+      cardWidth: cardWidth,
+    );
+  }
+
+  List<Widget> _buildProjects(
+    List<ProjectData> data, {
+    required double cardWidth,
+  }) {
     List<Widget> items = [];
     for (int index = 0; index < data.length; index++) {
+      final double cardHeight = cardWidth / data[index].aspectRatio;
+      final double bannerHeight =
+          math.min(cardHeight, (cardHeight * 0.25).clamp(72.0, 120.0));
       items.add(
         ScaleTransition(
           scale: _projectScaleAnimation,
           child: ProjectItem(
-            width: isMobile
-                ? assignWidth(context, data[index].mobileWidth)
-                : assignWidth(context, data[index].width),
-            height: isMobile
-                ? assignHeight(context, data[index].mobileHeight)
-                : assignHeight(context, data[index].height),
-            bannerHeight: isMobile
-                ? assignHeight(context, data[index].mobileHeight) / 2
-                : assignHeight(context, data[index].height) / 3,
+            width: cardWidth,
+            height: cardHeight,
+            bannerHeight: bannerHeight,
             title: data[index].title,
             subtitle: data[index].category,
             imageUrl: data[index].projectCoverUrl,
@@ -273,6 +330,18 @@ class _ProjectsSectionState extends State<ProjectsSection>
       }
     }
   }
+}
+
+class _ProjectGridMetrics {
+  final int columns;
+  final double spacing;
+  final double cardWidth;
+
+  const _ProjectGridMetrics({
+    required this.columns,
+    required this.spacing,
+    required this.cardWidth,
+  });
 }
 
 class ProjectCategory extends StatefulWidget {
