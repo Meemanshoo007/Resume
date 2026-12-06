@@ -115,6 +115,7 @@ class _HeaderSectionMobileState extends State<HeaderSectionMobile>
               Stack(
                 children: [
                   Container(
+                    width: screenWidth,
                     margin: EdgeInsets.only(top: heightOfStack * 0.1),
                     child: SelectableText(
                       StringConst.FIRST_NAME,
@@ -188,8 +189,8 @@ class _HeaderSectionMobileState extends State<HeaderSectionMobile>
                               ),
                             ),
                             SpaceH30(),
-                            Wrap(
-                              // mainAxisSize: MainAxisSize.min,
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -205,7 +206,7 @@ class _HeaderSectionMobileState extends State<HeaderSectionMobile>
                                     ),
                                   ],
                                 ),
-                                SpaceW16(),
+                                SpaceH16(),
                                 Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
@@ -223,7 +224,9 @@ class _HeaderSectionMobileState extends State<HeaderSectionMobile>
                               ],
                             ),
                             SpaceH40(),
-                            Row(
+                            Wrap(
+                              spacing: 16,
+                              runSpacing: 16,
                               children: [
                                 NimbusButton(
                                   width: buttonWidth,
@@ -231,7 +234,6 @@ class _HeaderSectionMobileState extends State<HeaderSectionMobile>
                                   buttonTitle: StringConst.DOWNLOAD_CV,
                                   onPressed: () {},
                                 ),
-                                SpaceW16(),
                                 NimbusButton(
                                   width: buttonWidth,
                                   height: buttonHeight,
