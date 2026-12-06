@@ -108,6 +108,7 @@ class _HomeState extends State<Home> with SingleTickerProviderStateMixin {
       floatingActionButton: ScaleTransition(
         scale: _animation,
         child: FloatingActionButton(
+          backgroundColor: AppColors.primaryColor,
           onPressed: () {
             // Scroll to header section
             scrollToSection(navItems[0].key.currentContext!);
