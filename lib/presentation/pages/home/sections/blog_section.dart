@@ -39,8 +39,6 @@ class _BlogSectionState extends State<BlogSection> {
       md: Sizes.TEXT_SIZE_36,
     );
     double screenWidth = widthOfScreen(context) - (getSidePadding(context) * 2);
-    double contentAreaWidth =
-        responsiveSize(context, screenWidth, screenWidth * 0.6);
 
     return Stack(
       children: [
@@ -66,7 +64,7 @@ class _BlogSectionState extends State<BlogSection> {
                   child: Column(
                     children: [
                       ContentArea(
-                        width: contentAreaWidth,
+                        width: screenWidth,
                         child: const NimbusInfoSection2(
                           sectionTitle: StringConst.MY_BLOG,
                           title1: StringConst.BLOG_SECTION_TITLE_1,
