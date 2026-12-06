@@ -92,7 +92,7 @@ class _ProjectsSectionState extends State<ProjectsSection>
       key: const Key('project-section-sm'),
       onVisibilityChanged: (visibilityInfo) {
         double visiblePercentage = visibilityInfo.visibleFraction * 100;
-        if (visiblePercentage > 20) {
+        if (visiblePercentage > 0) {
           _playProjectAnimation();
         }
       },
